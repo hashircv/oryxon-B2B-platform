@@ -1,0 +1,122 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #0A0A0B;
+    color: #C4CDD8;
+    font-family: 'DM Sans', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #111114;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #2A2A30;
+    border-radius: 3px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #F5A623;
+  }
+}
+
+@layer components {
+  .font-display {
+    font-family: 'Bebas Neue', sans-serif;
+    letter-spacing: 0.05em;
+  }
+
+  .font-heading {
+    font-family: 'Barlow Condensed', sans-serif;
+  }
+
+  .btn-primary {
+    @apply bg-oil-amber text-oil-black font-heading font-bold px-6 py-3 text-sm tracking-widest uppercase transition-all duration-200 hover:bg-oil-gold active:scale-95;
+  }
+
+  .btn-outline {
+    @apply border border-oil-amber text-oil-amber font-heading font-semibold px-6 py-3 text-sm tracking-widest uppercase transition-all duration-200 hover:bg-oil-amber hover:text-oil-black active:scale-95;
+  }
+
+  .btn-ghost {
+    @apply text-oil-mist font-heading font-semibold px-4 py-2 text-sm tracking-wider uppercase transition-all duration-200 hover:text-oil-amber;
+  }
+
+  .card {
+    @apply bg-oil-card border border-oil-border;
+  }
+
+  .card-hover {
+    @apply transition-all duration-300 hover:border-oil-amber/40 hover:bg-oil-card/80;
+  }
+
+  .badge {
+    @apply font-mono text-xs px-2 py-0.5 uppercase tracking-wider;
+  }
+
+  .badge-verified {
+    @apply badge bg-oil-green/10 text-oil-green border border-oil-green/20;
+  }
+
+  .badge-amber {
+    @apply badge bg-oil-amber/10 text-oil-amber border border-oil-amber/20;
+  }
+
+  .badge-steel {
+    @apply badge bg-oil-steel/10 text-oil-steel border border-oil-steel/20;
+  }
+
+  .input-dark {
+    @apply bg-oil-dark border border-oil-border text-oil-mist placeholder-oil-steel/50 px-4 py-3 text-sm font-body focus:outline-none focus:border-oil-amber transition-colors duration-200 w-full;
+  }
+
+  .section-label {
+    @apply font-mono text-xs tracking-widest uppercase text-oil-amber/70;
+  }
+
+  .grid-bg {
+    background-image: radial-gradient(circle at 1px 1px, rgba(245,166,35,0.08) 1px, transparent 0);
+    background-size: 32px 32px;
+  }
+
+  .ticker-wrap {
+    overflow: hidden;
+    white-space: nowrap;
+  }
+
+  .ticker-content {
+    display: inline-block;
+    animation: ticker 40s linear infinite;
+  }
+
+  @keyframes ticker {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  .stat-glow {
+    text-shadow: 0 0 20px rgba(245, 166, 35, 0.5);
+  }
+
+  .amber-glow {
+    box-shadow: 0 0 20px rgba(245, 166, 35, 0.2);
+  }
+}
